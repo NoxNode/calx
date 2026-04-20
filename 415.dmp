@@ -1,0 +1,35 @@
+
+The main problems I've encountered programming in machine code:
+- manually doing rip-relative offset math
+	x64 being non-fixed length makes this extra annoying
+	but adding padding to align things makes it less annoying
+- manually encoding parameters in the REX, ModRM, and SIB bytes
+- remembering the bytes for an instruction
+	copying template instructions and twiddling param bits makes it somewhat less annoying
+- using the correct load instruction for a struct field (sign/zero extend, 8/16/32 bit)
+	had a nasty bug with this that I had to debug instruction by instruction to fix
+What's not much of a problem:
+- manually encoding immediate parameters (if everything is hexadecimal, its kinda easy)
+What's great:
+- being able to make things as optimized as possible
+- being able to structure the code and data in any way I want
+- having complete control over the output exe
+
+I want a language/editor that
+	solves these problems as directly as possible
+	introduces as few new problems as possible
+	and doesn't take away from what's great.
+
+to address those problems directly
+  for specifying reg params, itd be so much easier to 4-bit align them
+  or mixin octal i guess
+  in general there could just be a small dsl for specifying modrm/sib
+  and for counting rel offsets, its not that bad, just gotta keep things aligned
+  also itd be nice to not have to manually lookup instruction bytes
+  having that lookup happen automatically would be better
+  but i dont wanna lose the knowledge of the sizes of things
+  so maybe each dsl version of an instruction takes real_size/4 bytes
+  so im going to make a dsl for x64 and code the calc app in that
+  can also do {} scopes and jmps
+    and for forward jmps, fixup only on } to global scope
+
